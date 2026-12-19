@@ -37,8 +37,9 @@
     </section>
 
     🚀 <u>Actively Seeking Internship & Visiting Student Positions!</u> 🚀<br>
-    <span style="color:#d35400;"><strong>I will be at NeurIPS 🇦🇺 Let’s connect about collaborations or exciting openings!</strong></span><br>
-    Please <a href="mailto:imbw2024@kaist.ac.kr">contact me</a> if you’d like to discuss potential work together.
+    <span style="color:#d35400;"><strong>I will be at ICLR 🇺🇸 Let’s connect about collaborations or exciting openings!</strong></span><br>
+    Please <a href="mailto:imbw2024@kaist.ac.kr">contact me</a> if you’d like to discuss potential work together.<br>
+    If you want to discuss a research project or are interested in an internship application, sign up <a href="calendar.html" target="_blank" rel="noopener">here</a>.
 
     <!-- ===== Intro ===== -->
     <section class="intro-header">
@@ -107,9 +108,16 @@
 
     <!-- ===== Publications ===== -->
     <section class="section-block" id="publications">
-      <h2>Publications</h2>
+      <div class="pubs-head">
+        <h2>Publications</h2>
+        <div class="pub-filter" id="pub-filter" role="group" aria-label="Which publications to show">
+          <button type="button" class="pub-filter-btn is-active" data-filter="selected" aria-pressed="true">Selected</button>
+          <button type="button" class="pub-filter-btn" data-filter="all" aria-pressed="false">All</button>
+        </div>
+      </div>
+      <noscript><style>.pub-filter { display: none; } .publications-list .publication { display: block !important; }</style></noscript>
 
-      <div class="publications-list">
+      <div class="publications-list" id="publications-list" data-filter="selected">
 
         <article class="publication">
           <div class="pub-content">
@@ -133,7 +141,7 @@
           </div>
         </article>
 
-        <article class="publication">
+        <article class="publication" data-selected>
           <div class="pub-content">
             <div class="pub-thumbnail">
               <video id="vpm-video" autoplay loop muted playsinline>
@@ -196,7 +204,7 @@
           </div>
         </article>
 
-        <article class="publication">
+        <article class="publication" data-selected>
           <div class="pub-content">
             <div class="pub-thumbnail">
               <video id="larc-video" autoplay loop muted playsinline>
@@ -238,7 +246,7 @@
           </div>
         </article>
 
-        <article class="publication">
+        <article class="publication" data-selected>
           <div class="pub-content">
             <div class="pub-thumbnail">
               <img src="assets/figures/spatialboost.png" alt="SpatialBoost" loading="lazy">
@@ -258,7 +266,7 @@
           </div>
         </article>
 
-        <article class="publication">
+        <article class="publication" data-selected>
           <div class="pub-content">
             <div class="pub-thumbnail">
               <img src="assets/figures/valr.png" alt="Vision-aligned Latent Reasoning" loading="lazy">
@@ -298,7 +306,7 @@
           </div>
         </article>
 
-        <article class="publication">
+        <article class="publication" data-selected>
           <div class="pub-content">
             <div class="pub-thumbnail">
               <video autoplay loop muted playsinline>
@@ -474,6 +482,25 @@
 <script src="libs/custom/panda3d.js"></script>
 <script>
   document.getElementById('vine-video').playbackRate = 3.0;
+
+  (function() {
+    var list = document.getElementById('publications-list');
+    var buttons = document.querySelectorAll('#pub-filter .pub-filter-btn');
+    buttons.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        list.setAttribute('data-filter', btn.getAttribute('data-filter'));
+        buttons.forEach(function(b) {
+          var on = b === btn;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        // Videos that were hidden may have been paused by the browser.
+        list.querySelectorAll('video').forEach(function(v) {
+          if (v.offsetParent !== null && v.paused) { v.play().catch(function() {}); }
+        });
+      });
+    });
+  })();
 
   (function() {
     var toggle = document.getElementById('theme-toggle');

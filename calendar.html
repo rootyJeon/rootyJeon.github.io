@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Calendar | Byungwoo Jeon</title>
+  <meta name="description" content="Sign up for a time to talk with Byungwoo Jeon. All times are in KST.">
+  <meta name="author" content="Byungwoo Jeon">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <script>
+    // Same key as the homepage, applied before first paint.
+    if (localStorage.getItem('theme') === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+  </script>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="libs/custom/my_css.css">
+  <link rel="stylesheet" href="libs/custom/calendar.css">
+</head>
+<body>
+
+<main>
+  <div class="container">
+
+    <header class="cal-top">
+      <a class="cal-back" href="index.html"><i class="fa-solid fa-arrow-left"></i>Byungwoo Jeon</a>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+        <i class="fa-solid fa-moon" id="theme-icon"></i>
+      </button>
+    </header>
+
+    <section class="cal-intro">
+      <h1>Calendar</h1>
+      <p class="cal-lead">
+        Want to discuss a research project, or interested in an internship application?
+        Check when I'm free below, then sign up for a time.
+      </p>
+      <div class="cal-actions">
+        <a class="cal-button" href="https://calendar.app.google/68E1uwZsZNpTNXJK9" target="_blank" rel="noopener">
+          Sign up for a time<i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+        <span class="cal-tz"><i class="fa-regular fa-clock"></i>All times in <strong>KST</strong> (UTC+9)</span>
+      </div>
+    </section>
+
+    <section class="cal-card" aria-label="My availability">
+      <div class="cal-card-head">
+        <span class="cal-card-title">My availability <span class="cal-card-zone">KST</span></span>
+        <span class="cal-now" id="cal-now"></span>
+      </div>
+      <div class="cal-frame">
+        <iframe id="cal-iframe" title="Byungwoo Jeon's calendar (busy times, shown in KST)" loading="lazy"
+                src="https://calendar.google.com/calendar/embed?src=aW1idzIwMjJAZ21haWwuY29t&amp;ctz=Asia%2FSeoul&amp;mode=WEEK&amp;showTitle=0&amp;showPrint=0&amp;showTabs=0&amp;showCalendars=0&amp;showTz=1&amp;hl=en&amp;bgcolor=%23ffffff"></iframe>
+      </div>
+    </section>
+    <p class="cal-note">
+      Only busy blocks are shown; event details are hidden.
+      <span id="cal-offset"></span>
+    </p>
+
+    <section class="cal-help">
+      <p>
+        No time that works for you, or trouble signing up?
+        <a href="mailto:imbw2024@kaist.ac.kr">Email me</a>.
+      </p>
+    </section>
+
+  </div>
+</main>
+
+<script>
+  (function() {
+    var toggle = document.getElementById('theme-toggle');
+    var icon = document.getElementById('theme-icon');
+    if (document.documentElement.getAttribute('data-theme') === 'dark') {
+      icon.className = 'fa-solid fa-sun';
+    }
+    toggle.addEventListener('click', function() {
+      var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        icon.className = 'fa-solid fa-moon';
+        localStorage.setItem('theme', 'light');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        icon.className = 'fa-solid fa-sun';
+        localStorage.setItem('theme', 'dark');
+      }
+    });
+  })();
+
+  (function() {
+    // Live clock in Seoul.
+    var nowEl = document.getElementById('cal-now');
+    var fmt = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Asia/Seoul', weekday: 'short', hour: 'numeric', minute: '2-digit'
+    });
+    function tick() { nowEl.textContent = 'Now in Seoul: ' + fmt.format(new Date()); }
+    tick();
+    setInterval(tick, 15000);
+
+    // How far the visitor's own clock is from KST (UTC+9 = 540 minutes).
+    var diff = -new Date().getTimezoneOffset() - 540;
+    if (diff !== 0) {
+      var abs = Math.abs(diff);
+      var h = Math.floor(abs / 60);
+      var m = abs % 60;
+      var parts = [];
+      if (h) parts.push(h + (h === 1 ? ' hour' : ' hours'));
+      if (m) parts.push(m + ' min');
+      document.getElementById('cal-offset').textContent =
+        'Your local time is ' + parts.join(' ') + (diff < 0 ? ' behind' : ' ahead of') + ' KST.';
+    }
+  })();
+</script>
+
+</body>
+</html>
