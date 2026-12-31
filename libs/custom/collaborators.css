@@ -1,0 +1,430 @@
+/* ===== Collaborators page (collaborators.html) =====
+   Builds on my_css.css: same colours, same container, same theme toggle.
+
+   The page is a roster: every person shows their name, position and
+   affiliation. A dark panel above the roster (the "stage") shows the topic we
+   work on together for whoever the cursor is on, and the people who share that
+   topic light up with them (collaborators.js).
+   Without JavaScript, or on a touch screen, there is no stage: each person is
+   a small card with the topic written under the affiliation. */
+
+.collab-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 0 1rem;
+  margin-bottom: 3rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.collab-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.collab-back i {
+  font-size: 0.8em;
+  transition: transform 0.2s ease-out;
+}
+
+.collab-back:hover {
+  color: var(--color-link);
+}
+
+.collab-back:hover i {
+  transform: translateX(-3px);
+}
+
+/* ----- Hero ----- */
+.collab-hero {
+  margin-bottom: 2.5rem;
+}
+
+.collab-hero h1 {
+  font-size: 3.25rem;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  margin-bottom: 1.1rem;
+}
+
+.collab-lead {
+  font-size: 1.2rem;
+  line-height: 1.55;
+  letter-spacing: -0.005em;
+  color: var(--color-muted);
+  margin-bottom: 1.1rem;
+}
+
+.collab-lead strong {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.collab-updated {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+/* ----- Roster ----- */
+.collab-roster {
+  --collab-stage-bg: var(--color-text);
+  --collab-stage-fg: var(--color-background);
+  --collab-stage-edge: transparent;
+  --collab-team-bg: hsl(211, 16%, 93%);
+  margin-bottom: 3rem;
+}
+
+[data-theme="dark"] .collab-roster {
+  --collab-stage-bg: hsl(211, 17%, 19%);
+  --collab-stage-fg: hsl(211, 15%, 93%);
+  --collab-stage-edge: hsl(211, 15%, 28%);
+  --collab-team-bg: hsl(211, 16%, 17%);
+}
+
+.collab-group + .collab-group {
+  margin-top: 1.75rem;
+}
+
+.collab-group h2 {
+  display: block;
+  margin: 0 0 0.6rem;
+  padding: 0;
+  border: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.collab-group ul {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.6rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.collab-person {
+  margin: 0;
+}
+
+.collab-tile {
+  position: relative;
+  display: grid;
+  align-content: start;
+  height: 100%;
+  padding: 0.85rem 1rem 0.9rem;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-card);
+  color: var(--color-text);
+}
+
+a.collab-tile:hover {
+  color: var(--color-text);
+}
+
+.collab-name {
+  justify-self: start;
+  margin-bottom: 0.2rem;
+  font-size: 1.06rem;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+
+/* An up-right arrow on the people who have a site. */
+a.collab-tile .collab-name::after {
+  content: "\f061";
+  display: inline-block;
+  margin-left: 0.45em;
+  font-family: "Font Awesome 6 Free";
+  font-size: 0.62em;
+  font-weight: 900;
+  color: var(--color-muted);
+  opacity: 0.55;
+  transform: rotate(-45deg);
+  transition: opacity 0.2s ease-out, transform 0.2s ease-out;
+}
+
+.collab-role {
+  font-size: 0.84rem;
+  line-height: 1.4;
+  color: var(--color-muted);
+}
+
+.collab-org {
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.collab-topic {
+  margin-top: 0.7rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.collab-topic-cap {
+  display: block;
+  margin-bottom: 0.1rem;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+@media (min-width: 560px) {
+  .collab-group ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ----- Closing line ----- */
+.collab-closing {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0 0 3rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--color-text);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.collab-closing a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.collab-closing a i {
+  font-size: 0.8em;
+  transition: transform 0.2s ease-out;
+}
+
+.collab-closing a:hover i {
+  transform: translateX(3px);
+}
+
+/* ----- With a cursor and JavaScript (.is-live): the stage and the open roster ----- */
+.collab-stage {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .collab-roster.is-live .collab-stage {
+    position: sticky;
+    top: 0.75rem;
+    z-index: 5;
+    display: block;
+    margin-bottom: 1.9rem;
+    padding: 1.35rem 1.6rem 1.4rem;
+    border: 1px solid var(--collab-stage-edge);
+    border-radius: 18px;
+    background: var(--collab-stage-bg);
+    /* A soft light from the top right corner, so the panel is not a flat slab. */
+    background-image: radial-gradient(120% 150% at 100% 0%, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0) 58%);
+    color: var(--collab-stage-fg);
+    box-shadow: 0 20px 40px -24px rgba(16, 24, 40, 0.6);
+  }
+
+  .collab-stage-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 0.3rem;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .collab-stage-cap {
+    opacity: 0.62;
+  }
+
+  .collab-stage-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    opacity: 0.62;
+    white-space: nowrap;
+    transition: opacity 0.3s ease-out;
+  }
+
+  .collab-stage-hint i {
+    font-size: 0.95em;
+  }
+
+  /* Once a name has been pointed at, the hint has done its job. */
+  .collab-roster.is-used .collab-stage-hint {
+    opacity: 0;
+  }
+
+  .collab-stage-topic {
+    display: block;
+    font-size: 1.85rem;
+    font-weight: 700;
+    line-height: 1.18;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  .collab-stage-who {
+    display: block;
+    margin-top: 0.55rem;
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+
+  .collab-stage-who b {
+    font-weight: 650;
+  }
+
+  .collab-stage-who span {
+    opacity: 0.68;
+  }
+
+  .collab-stage-body.is-in {
+    animation: collab-stage-in 0.34s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  @keyframes collab-stage-in {
+    from {
+      opacity: 0;
+      transform: translateY(9px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* The roster opens up: no boxes until a person is pointed at. */
+  .collab-roster.is-live .collab-group h2 {
+    margin-bottom: 0.3rem;
+    padding-left: calc(0.9rem + 1px);
+  }
+
+  .collab-roster.is-live .collab-group ul {
+    gap: 0.3rem;
+  }
+
+  .collab-roster.is-live .collab-tile {
+    padding: 0.72rem 0.9rem 0.78rem;
+    border-color: transparent;
+    background: transparent;
+    transition: background 0.22s ease-out, border-color 0.22s ease-out, box-shadow 0.22s ease-out, transform 0.22s ease-out;
+  }
+
+  .collab-roster.is-live div.collab-tile {
+    cursor: default;
+  }
+
+  .collab-roster.is-live .collab-tile:focus-visible {
+    outline: 2px solid var(--color-link);
+    outline-offset: 2px;
+  }
+
+  /* The topic moves up to the stage; keep it in the list for screen readers. */
+  .collab-roster.is-live .collab-topic {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* The people who share the topic on the stage. */
+  .collab-roster.is-live .is-team .collab-tile {
+    background: var(--collab-team-bg);
+  }
+
+  /* The person on the stage. */
+  .collab-roster.is-live .is-primary .collab-tile {
+    border-color: var(--color-border);
+    background: var(--color-card);
+    box-shadow: var(--color-card-shadow);
+    transform: translateY(-2px);
+  }
+
+  .collab-roster.is-live .is-primary .collab-name::after {
+    color: var(--color-text);
+    opacity: 1;
+    transform: rotate(-45deg) translateX(2px);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 740px) {
+  .collab-roster.is-live .collab-group ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (max-width: 739px) {
+  .collab-roster.is-live .collab-stage {
+    padding: 1.15rem 1.25rem 1.2rem;
+    border-radius: 16px;
+  }
+
+  .collab-roster.is-live .collab-stage-topic {
+    font-size: 1.45rem;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (max-width: 559px) {
+  .collab-roster.is-live .collab-stage-hint {
+    display: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .collab-top {
+    margin-bottom: 2rem;
+  }
+
+  .collab-hero {
+    margin-bottom: 2rem;
+  }
+
+  .collab-hero h1 {
+    font-size: 2.4rem;
+  }
+
+  .collab-lead {
+    font-size: 1.08rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collab-tile,
+  .collab-stage-hint,
+  .collab-name::after {
+    transition: none !important;
+  }
+
+  .collab-stage-body.is-in {
+    animation: none !important;
+  }
+}

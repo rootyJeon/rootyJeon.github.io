@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Collaborators | Byungwoo Jeon</title>
+  <meta name="description" content="The researchers Byungwoo Jeon is currently working with, and the topics they are exploring together.">
+  <meta name="author" content="Byungwoo Jeon">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <script>
+    // Same key as the homepage, applied before first paint.
+    if (localStorage.getItem('theme') === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+  </script>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="libs/custom/my_css.css">
+  <link rel="stylesheet" href="libs/custom/collaborators.css">
+</head>
+<body>
+
+<main>
+  <div class="container">
+
+    <header class="collab-top">
+      <a class="collab-back" href="index.html"><i class="fa-solid fa-arrow-left"></i>Byungwoo Jeon</a>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+        <i class="fa-solid fa-moon" id="theme-icon"></i>
+      </button>
+    </header>
+
+    <section class="collab-hero">
+      <h1>Collaborators</h1>
+      <p class="collab-lead">
+        I actively pursue <strong>external collaborations</strong> beyond our lab, and I especially
+        enjoy working with <strong>passionate junior researchers</strong>.
+      </p>
+      <!-- Change both the datetime and the text whenever this page is edited. -->
+      <p class="collab-updated">Last updated <time datetime="2027-01-01">Jan 1, 2027</time></p>
+    </section>
+
+    <!-- One <li> per person: name, position, affiliation, topic.
+         People on the same topic light up together, so they must spell data-topic the same way.
+         A person without a site has <div class="collab-tile"> instead of <a class="collab-tile" href>. -->
+    <section class="collab-roster" id="collab-roster" aria-label="Collaborators and the topics we work on together">
+      <div class="collab-group">
+        <h2>Senior Collaborators</h2>
+        <ul>
+          <li class="collab-person" data-topic="Video World Modeling">
+            <a class="collab-tile" href="https://www.sainingxie.com/" target="_blank" rel="noopener">
+              <span class="collab-name">Saining Xie</span>
+              <span class="collab-role">Professor</span>
+              <span class="collab-org">NYU</span>
+              <span class="collab-topic"><span class="collab-topic-cap">Working together on</span>Video World Modeling</span>
+            </a>
+          </li>
+          <li class="collab-person" data-topic="Emergent Property of Vision Foundation Models">
+            <a class="collab-tile" href="https://cvlab.postech.ac.kr/~mcho/" target="_blank" rel="noopener">
+              <span class="collab-name">Minsu Cho</span>
+              <span class="collab-role">Professor</span>
+              <span class="collab-org">POSTECH</span>
+              <span class="collab-topic"><span class="collab-topic-cap">Working together on</span>Emergent Property of Vision Foundation Models</span>
+            </a>
+          </li>
+          <li class="collab-person" data-topic="Agentic Robotics">
+            <a class="collab-tile" href="https://people.inf.ethz.ch/marc.pollefeys/" target="_blank" rel="noopener">
+              <span class="collab-name">Marc Pollefeys</span>
+              <span class="collab-role">Professor</span>
+              <span class="collab-org">ETH Zürich</span>
+              <span class="collab-topic"><span class="collab-topic-cap">Working together on</span>Agentic Robotics</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div class="collab-group">
+        <h2>External Collaborators</h2>
+        <ul>
+          <li class="collab-person" data-topic="Agentic Robotics">
+            <a class="collab-tile" href="https://sunghwanhong.github.io/" target="_blank" rel="noopener">
+              <span class="collab-name">Sunghwan Hong</span>
+              <span class="collab-role">Postdoctoral Researcher</span>
+              <span class="collab-org">ETH Zürich CVG</span>
+              <span class="collab-topic"><span class="collab-topic-cap">Working together on</span>Agentic Robotics</span>
+            </a>
+          </li>
+          <li class="collab-person" data-topic="Agentic Robotics">
+            <a class="collab-tile" href="https://jeongyw12382.github.io/" target="_blank" rel="noopener">
+              <span class="collab-name">Yoonwoo Jeong</span>
+              <span class="collab-role">Postdoctoral Researcher</span>
+              <span class="collab-org">POSTECH CVLAB</span>
+              <span class="collab-topic"><span class="collab-topic-cap">Working together on</span>Agentic Robotics</span>
+            </a>
+          </li>
+          <li class="collab-person" data-topic="Video-Text Alignment">
+            <a class="collab-tile" href="https://vvsjeon.github.io/" target="_blank" rel="noopener">
+              <span class="collab-name">Wooseok Jeon</span>
+              <span class="collab-role">Ph.D. student</span>
+              <span class="collab-org">Yonsei Univ. Visual AI Lab</span>
+              <span class="collab-topic"><span class="collab-topic-cap">Working together on</span>Video-Text Alignment</span>
+            </a>
+          </li>
+          <li class="collab-person" data-topic="Video-Text Alignment">
+            <a class="collab-tile" href="https://shoxedqbbb.github.io/" target="_blank" rel="noopener">
+              <span class="collab-name">Seungho Park</span>
+              <span class="collab-role">Ph.D. student</span>
+              <span class="collab-org">Yonsei Univ. Visual AI Lab</span>
+              <span class="collab-topic"><span class="collab-topic-cap">Working together on</span>Video-Text Alignment</span>
+            </a>
+          </li>
+          <li class="collab-person" data-topic="Agentic World Modeling">
+            <a class="collab-tile" href="https://www.linkedin.com/in/hyeonjinkim186790/" target="_blank" rel="noopener">
+              <span class="collab-name">Hyeonjin Kim</span>
+              <span class="collab-role">M.S. student</span>
+              <span class="collab-org">Yonsei Univ. Edge AI Lab</span>
+              <span class="collab-topic"><span class="collab-topic-cap">Working together on</span>Agentic World Modeling</span>
+            </a>
+          </li>
+          <li class="collab-person" data-topic="Agentic Robotics">
+            <a class="collab-tile" href="https://seooyxx.com/" target="_blank" rel="noopener">
+              <span class="collab-name">Seoyeon Byun</span>
+              <span class="collab-role">M.S. student</span>
+              <span class="collab-org">KAIST GLOW Lab</span>
+              <span class="collab-topic"><span class="collab-topic-cap">Working together on</span>Agentic Robotics</span>
+            </a>
+          </li>
+          <li class="collab-person" data-topic="Agentic Robotics">
+            <a class="collab-tile" href="https://nahyuklee.github.io/" target="_blank" rel="noopener">
+              <span class="collab-name">Nahyuk Lee</span>
+              <span class="collab-role">Research Engineer</span>
+              <span class="collab-org">RLWRLD</span>
+              <span class="collab-topic"><span class="collab-topic-cap">Working together on</span>Agentic Robotics</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div class="collab-group">
+        <h2>Junior Mentoring</h2>
+        <ul>
+          <li class="collab-person" data-topic="Computer Use Agent">
+            <a class="collab-tile" href="https://hsyang.com/" target="_blank" rel="noopener">
+              <span class="collab-name">Hyunseo Yang</span>
+              <span class="collab-role">Undergrad</span>
+              <span class="collab-org">SNU CSE</span>
+              <span class="collab-topic"><span class="collab-topic-cap">Working together on</span>Computer Use Agent</span>
+            </a>
+          </li>
+          <li class="collab-person" data-topic="Visual Coding Agent">
+            <div class="collab-tile">
+              <span class="collab-name">Kiyoung Kwon</span>
+              <span class="collab-role">Undergrad</span>
+              <span class="collab-org">SNU AI</span>
+              <span class="collab-topic"><span class="collab-topic-cap">Working together on</span>Visual Coding Agent</span>
+            </div>
+          </li>
+          <li class="collab-person" data-topic="Agentic Robotics">
+            <div class="collab-tile">
+              <span class="collab-name">Chaeeun Kim</span>
+              <span class="collab-role">Undergrad</span>
+              <span class="collab-org">Korea Univ. CSE</span>
+              <span class="collab-topic"><span class="collab-topic-cap">Working together on</span>Agentic Robotics</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <p class="collab-closing">
+      <span>New collaborators and passionate juniors are always welcome.</span>
+      <a href="calendar.html">Sign up for a time<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+    </p>
+
+  </div>
+</main>
+
+<script src="libs/custom/collaborators.js"></script>
+<script>
+  (function() {
+    var toggle = document.getElementById('theme-toggle');
+    var icon = document.getElementById('theme-icon');
+    if (document.documentElement.getAttribute('data-theme') === 'dark') {
+      icon.className = 'fa-solid fa-sun';
+    }
+    toggle.addEventListener('click', function() {
+      var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        icon.className = 'fa-solid fa-moon';
+        localStorage.setItem('theme', 'light');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        icon.className = 'fa-solid fa-sun';
+        localStorage.setItem('theme', 'dark');
+      }
+    });
+  })();
+</script>
+
+</body>
+</html>
